@@ -1,0 +1,161 @@
+<!doctype html>
+<!--
+  ───────────────────────────────────────────────────────────────
+  게시 전 체크리스트 (이 주석은 페이지에 안 보입니다):
+  1) 아래 노란 형광펜(.todo)으로 표시된 [ ] 칸을 전부 실제 정보로 교체하세요.
+     - 사업자명/상호, 대표자명, 보호책임자 성명·이메일
+     - 통신판매업 신고번호 (유료앱 KR 필수 — 없으면 공정위 신고 후)
+     - 공고일자 / 시행일자
+  2) 교체 후 .todo 강조가 보기 싫으면 <style>의 .todo 규칙만 지우면 됩니다.
+  3) 이 파일명을 index.html로 두면 URL이 깔끔합니다:
+     https://<your-id>.github.io/<repo>/
+  ───────────────────────────────────────────────────────────────
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한끼찰칵 개인정보 처리방침</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+                 "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.7; color: #1a1a1a; background: #fff;
+    max-width: 760px; margin: 0 auto; padding: 24px 18px 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-top: 8px; border-top: 1px solid #eee; }
+  p, li { font-size: 0.97rem; }
+  .lead { color: #555; margin: 8px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f7f9; }
+  .todo {
+    background: #fff3a8; color: #6b5800; padding: 1px 6px; border-radius: 4px;
+    font-weight: 600; white-space: nowrap;
+  }
+  footer { margin-top: 40px; color: #888; font-size: 0.82rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #16181c; }
+    th { background: #23262d; }
+    th, td { border-color: #333; }
+    h2 { border-top-color: #2a2d34; }
+    .lead { color: #aaa; }
+    .todo { background: #5c4d00; color: #ffe98a; }
+  }
+</style>
+</head>
+<body>
+
+<h1>한끼찰칵 개인정보 처리방침</h1>
+<p class="lead">한끼찰칵(이하 “회사” 또는 “서비스”)은 「개인정보 보호법」(PIPA) 등 관련 법령을 준수하며, 이용자의 개인정보를 다음과 같이 처리합니다.</p>
+
+<h2>1. 수집하는 개인정보 항목 및 수집 방법</h2>
+<table>
+  <thead><tr><th>항목</th><th>수집 시점</th><th>필수/선택</th><th>처리 위치</th></tr></thead>
+  <tbody>
+    <tr><td>냉장고 사진(이미지)</td><td>재료 인식 요청 시</td><td>필수(기능 사용 시)</td><td>AI 비전 분석을 위해 외부(Anthropic) 서버 전송</td></tr>
+    <tr><td>재료 정보·즐겨찾기·신선도 입력</td><td>앱 사용 중</td><td>선택</td><td>서비스 서버</td></tr>
+    <tr><td>알레르기 프로필(법정 알레르겐 19품목 중 선택)</td><td>사용자가 설정 시</td><td>선택</td><td>서비스 서버(건강 관련 민감정보에 준하여 보호)</td></tr>
+    <tr><td>푸시 알림 토큰(FCM)</td><td>알림 허용 시</td><td>선택</td><td>서비스 서버 + Google FCM</td></tr>
+    <tr><td>광고 식별자(AdMob)</td><td>광고 노출 시</td><td>무료 이용 시</td><td>Google AdMob</td></tr>
+    <tr><td>구매·구독 내역</td><td>결제 시</td><td>구독 이용 시</td><td>Apple App Store / Google Play(스토어가 결제 처리)</td></tr>
+    <tr><td>음성 입력(받아쓰기)</td><td>음성으로 재료 입력 시</td><td>선택</td><td>OS 기본 받아쓰기 엔진(단말 내 처리)</td></tr>
+    <tr><td>서비스 이용 기록·기기 정보·오류 로그</td><td>자동 생성</td><td>자동 수집</td><td>서비스 서버</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>회사는 이름·주민등록번호 등 직접적 신원정보를 수집하지 않습니다.</li>
+  <li>결제는 Apple/Google 스토어가 처리하며, 회사는 카드번호 등 결제수단 정보를 보관하지 않습니다.</li>
+</ul>
+
+<h2>2. 개인정보의 수집·이용 목적</h2>
+<ol>
+  <li><b>냉장고 사진</b>: AI 재료 인식(요리 추천의 핵심 기능) 제공. 인식 처리 후 분석 목적 보관을 최소화합니다.</li>
+  <li><b>재료·즐겨찾기·신선도</b>: 맞춤 레시피 추천, 유통기한 임박 알림.</li>
+  <li><b>알레르기 프로필</b>: 레시피 알레르겐 경고 배지 및 대체 재료 안내(안전 보조 목적, 의학적 보장 아님).</li>
+  <li><b>푸시 토큰</b>: 하루 1회 ‘임박 재료로 한 끼’ 추천 알림 발송.</li>
+  <li><b>광고 식별자</b>: 무료 이용자 대상 보상형 광고 노출 및 빈도 제어.</li>
+  <li><b>이용 기록·오류 로그</b>: 서비스 품질 개선, 부정 이용 방지, 장애 대응.</li>
+</ol>
+
+<h2>3. 개인정보의 보유 및 이용 기간</h2>
+<ul>
+  <li>회원 탈퇴 또는 데이터 삭제 요청 시 지체 없이 파기합니다.</li>
+  <li>냉장고 사진은 재료 인식 처리에 필요한 범위에서만 처리하며, 처리 후 보관을 최소화합니다.</li>
+  <li>관계 법령에 따라 보존이 필요한 경우(예: 전자상거래법상 거래 기록) 해당 기간 동안 별도 보관 후 파기합니다.</li>
+</ul>
+
+<h2>4. 개인정보의 제3자 제공 및 처리위탁</h2>
+<p>회사는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않으며, 서비스 제공을 위해 다음과 같이 처리를 위탁합니다.</p>
+<table>
+  <thead><tr><th>수탁자</th><th>위탁 업무</th><th>처리 항목</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td>Anthropic</td><td>AI 비전 재료 인식</td><td>냉장고 사진</td><td>미국 등 국외 이전 가능</td></tr>
+    <tr><td>Google(Firebase Cloud Messaging)</td><td>푸시 알림 발송</td><td>푸시 토큰</td><td>국외 이전 가능</td></tr>
+    <tr><td>Google(AdMob)</td><td>광고 노출·측정</td><td>광고 식별자</td><td>국외 이전 가능</td></tr>
+    <tr><td>Apple / Google(스토어 결제)</td><td>구독·인앱결제 처리</td><td>구매 내역</td><td>스토어 정책에 따름</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>국외 이전 고지</b>: 위 수탁자 중 일부는 국외(미국 등)에 데이터를 이전합니다. 이용자는 이에 대해 동의 화면에서 안내받습니다.</li>
+  <li><b>식약처 공공 레시피 DB(COOKRCP01)</b>: 공공데이터 조회로, 이용자 개인정보를 전송하지 않습니다.</li>
+  <li><b>쿠팡 파트너스</b>: 제휴 링크는 외부 쿠팡 웹/앱으로 연결되며, 연결 이후의 개인정보 처리는 쿠팡의 방침을 따릅니다.</li>
+</ul>
+
+<h2>5. 사진의 외부(AI) 전송에 관한 동의</h2>
+<p>본 서비스는 재료 인식을 위해 냉장고 사진을 외부 AI 분석 서버(Anthropic)로 전송합니다. 이용자는 최초 1회 명시적 동의 화면을 통해 이를 안내받고 동의할 수 있으며, 동의하지 않을 경우 사진 인식 기능은 제한될 수 있습니다. (Apple App Store Review Guideline 5.1.2(i) 준수)</p>
+
+<h2>6. 정보주체의 권리 및 행사 방법</h2>
+<p>이용자는 언제든지 다음 권리를 행사할 수 있습니다.</p>
+<ul>
+  <li>개인정보 열람·정정·삭제·처리정지 요구</li>
+  <li>알레르기 프로필 등 입력 데이터의 수정·삭제</li>
+  <li>푸시 알림 수신 동의 철회(기기 설정 또는 앱 내 설정)</li>
+  <li>광고 개인 맞춤 설정 해제(기기의 광고 식별자 재설정/제한)</li>
+</ul>
+<p>권리 행사는 앱 내 설정 또는 아래 개인정보 보호책임자 연락처를 통해 요청할 수 있습니다.</p>
+
+<h2>7. 개인정보의 파기 절차 및 방법</h2>
+<ul>
+  <li>전자적 파일은 복구 불가능한 방법으로 영구 삭제합니다.</li>
+  <li>출력물 등은 분쇄 또는 소각합니다.</li>
+  <li>삭제 요청 접수 시 지체 없이 처리합니다.</li>
+</ul>
+
+<h2>8. 개인정보의 안전성 확보 조치</h2>
+<ul>
+  <li>전송 구간 암호화(HTTPS/TLS)</li>
+  <li>접근 권한 통제 및 최소 수집 원칙</li>
+  <li>시크릿(API 키 등)의 서버 환경변수 관리(소스 하드코딩 금지)</li>
+</ul>
+
+<h2>9. 만 14세 미만 아동</h2>
+<p>본 서비스는 만 14세 미만 아동을 주 대상으로 하지 않습니다. 만 14세 미만 아동의 개인정보를 수집할 필요가 있는 경우, 법정대리인의 동의 절차를 별도로 마련합니다.</p>
+
+<h2>10. 개인정보 보호책임자</h2>
+<table>
+  <tbody>
+    <tr><th>사업자명</th><td><mark class="todo">[ 사업자명 / 상호 ]</mark></td></tr>
+    <tr><th>대표자</th><td><mark class="todo">[ 대표자명 ]</mark></td></tr>
+    <tr><th>개인정보 보호책임자</th><td><mark class="todo">[ 성명 / 직책 ]</mark></td></tr>
+    <tr><th>연락처(이메일)</th><td><mark class="todo">[ privacy@yourdomain.com ]</mark></td></tr>
+    <tr><th>통신판매업 신고번호</th><td><mark class="todo">[ 해당 시 기재 — 유료/IAP 앱 KR 필수 ]</mark></td></tr>
+  </tbody>
+</table>
+<p>KR 외국 법인은 국내대리인 및 CPO 지정 의무(2025-10-02 발효)가 있을 수 있습니다. 해당 시 대리인 정보를 추가하세요.</p>
+
+<h2>11. 고지의 의무</h2>
+<p>본 방침은 법령·서비스 변경에 따라 개정될 수 있으며, 개정 시 앱 내 공지 또는 본 페이지를 통해 알립니다.</p>
+<ul>
+  <li>공고일자: <mark class="todo">[ YYYY-MM-DD ]</mark></li>
+  <li>시행일자: <mark class="todo">[ YYYY-MM-DD ]</mark></li>
+</ul>
+
+<footer>한끼찰칵 — 개인정보 처리방침</footer>
+
+</body>
+</html>
